@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flerin Tom — Portfolio</title>
+<meta name="description" content="Flerin Tom — Computer Science Engineering student, undergraduate researcher in wireless communications & signal processing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #FBFBF8;
+    --bg-alt: #F2F3EF;
+    --ink: #14161A;
+    --ink-soft: #565C64;
+    --ink-faint: #8A8F96;
+    --line: #E2E4DF;
+    --accent: #2A5DB0;
+    --accent-soft: #EAF0FB;
+    --accent-ink: #1D4685;
+    --maxw: 860px;
+    --radius: 4px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3{
+    font-family: 'Space Grotesk', sans-serif;
+    color: var(--ink);
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+
+  .mono{
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  a{ color: inherit; }
+
+  .wrap{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(251,251,248,0.86);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner{
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 16px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-name{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .nav-links{
+    display: flex;
+    gap: 26px;
+    list-style: none;
+    margin: 0; padding: 0;
+  }
+  .nav-links a{
+    font-size: 14px;
+    text-decoration: none;
+    color: var(--ink-soft);
+    transition: color 0.15s ease;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{ color: var(--accent); }
+  .nav-cta{
+    font-size: 13px;
+    font-family: 'IBM Plex Mono', monospace;
+    text-decoration: none;
+    color: var(--accent-ink);
+    border: 1px solid var(--accent);
+    padding: 7px 14px;
+    border-radius: var(--radius);
+    transition: background 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+  .nav-cta:hover, .nav-cta:focus-visible{ background: var(--accent); color: #fff; }
+
+  .nav-toggle{ display:none; }
+
+  @media (max-width: 640px){
+    .nav-links{ display:none; }
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding: 96px 0 64px;
+  }
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: var(--radius);
+    margin-bottom: 22px;
+  }
+  .hero h1{
+    font-size: clamp(38px, 6vw, 58px);
+    font-weight: 700;
+    line-height: 1.04;
+  }
+  .hero .role{
+    margin-top: 14px;
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 620px;
+  }
+  .hero .lede{
+    margin-top: 18px;
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 560px;
+  }
+  .hero-actions{
+    margin-top: 34px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn{
+    font-family: 'Inter', sans-serif;
+    font-size: 14.5px;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: var(--radius);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .btn-primary{
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover, .btn-primary:focus-visible{ background: var(--accent-ink); }
+  .btn-secondary{
+    border: 1px solid var(--line);
+    color: var(--ink);
+  }
+  .btn-secondary:hover, .btn-secondary:focus-visible{ border-color: var(--accent); color: var(--accent-ink); }
+
+  /* signature waveform */
+  .trace{
+    margin-top: 56px;
+    width: 100%;
+    max-width: 620px;
+    height: 64px;
+    display: block;
+  }
+  .trace path{
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-dasharray: 900;
+    stroke-dashoffset: 900;
+    animation: draw 2.2s ease-out forwards 0.3s;
+  }
+  @keyframes draw{ to{ stroke-dashoffset: 0; } }
+
+  /* ---------- SECTION SCAFFOLD ---------- */
+  section{
+    padding: 64px 0;
+    border-top: 1px solid var(--line);
+  }
+  .section-head{
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 30px;
+  }
+  .section-num{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+  .section-head h2{
+    font-size: 26px;
+    font-weight: 600;
+  }
+
+  /* ---------- ABOUT ---------- */
+  .about p{
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 640px;
+  }
+  .about-meta{
+    margin-top: 28px;
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+  }
+  .about-meta div{
+    font-size: 13px;
+  }
+  .about-meta .label{
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+
+  /* ---------- RESEARCH (signature/featured) ---------- */
+  .research-grid{
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 48px;
+  }
+  @media (max-width: 720px){
+    .research-grid{ grid-template-columns: 1fr; }
+  }
+  .research-title{
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .research-tag{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+    margin-bottom: 18px;
+    display: block;
+  }
+  .research-body p{
+    color: var(--ink-soft);
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+  .research-list{
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+  }
+  .research-list li{
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 12px;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+  .research-list li::before{
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 1.5px;
+    background: var(--accent);
+  }
+  .spec-sheet{
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 22px;
+    align-self: start;
+  }
+  .spec-sheet .spec-title{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    margin-bottom: 16px;
+  }
+  .spec-row{
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13.5px;
+  }
+  .spec-row:last-child{ border-bottom: none; }
+  .spec-row .k{ color: var(--ink-soft); }
+  .spec-row .v{ font-family: 'IBM Plex Mono', monospace; color: var(--ink); text-align: right; }
+
+  /* ---------- EXPERIENCE ---------- */
+  .entry{
+    margin-bottom: 30px;
+  }
+  .entry:last-child{ margin-bottom: 0; }
+  .entry-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .entry-title{ font-size: 17px; font-weight: 600; }
+  .entry-org{ color: var(--ink-soft); font-size: 14px; }
+  .entry ul{
+    margin: 8px 0 0;
+    padding-left: 18px;
+    color: var(--ink-soft);
+    font-size: 14.5px;
+  }
+  .entry ul li{ margin-bottom: 6px; }
+
+  /* ---------- TRAINING CARDS ---------- */
+  .training-intro{
+    color: var(--ink-soft);
+    font-size: 15px;
+    max-width: 620px;
+    margin-bottom: 28px;
+  }
+  .card-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  @media (max-width: 720px){
+    .card-grid{ grid-template-columns: 1fr; }
+  }
+  .card{
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 20px;
+    background: #fff;
+  }
+  .card .card-label{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-ink);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .card p{
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .training-source{
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--ink-faint);
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-cols{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+  @media (max-width: 640px){
+    .skills-cols{ grid-template-columns: 1fr; gap: 28px; }
+  }
+  .chip-group{ margin-bottom: 18px; }
+  .chip-label{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+  .chips{ display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip{
+    font-size: 13px;
+    padding: 5px 11px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    color: var(--ink);
+  }
+  .strengths-list{
+    list-style: none;
+    margin: 0; padding: 0;
+  }
+  .strengths-list li{
+    font-size: 14px;
+    color: var(--ink-soft);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .strengths-list li:last-child{ border-bottom: none; }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-item{
+    display: flex;
+    gap: 20px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14.5px;
+  }
+  .edu-item:last-child{ border-bottom: none; }
+  .edu-year{
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--ink-faint);
+    min-width: 110px;
+    font-size: 13px;
+  }
+  .edu-what strong{ display:block; font-size: 15px; margin-bottom: 2px;}
+  .edu-what span{ color: var(--ink-soft); }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    border-top: 1px solid var(--line);
+    padding: 64px 0 48px;
+  }
+  .contact-inner{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+  footer h2{ font-size: 26px; font-weight: 600; margin-bottom: 12px; }
+  footer .lede{ color: var(--ink-soft); font-size: 15px; max-width: 420px; margin-bottom: 24px; }
+  .contact-links{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 14.5px;
+  }
+  .contact-links a{
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink);
+    transition: color 0.15s ease;
+  }
+  .contact-links a:hover, .contact-links a:focus-visible{ color: var(--accent); }
+  .contact-links svg{ flex-shrink: 0; }
+  .foot-bottom{
+    margin-top: 56px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  :focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-name">FLERIN&nbsp;TOM</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="Flerin_Tom_Resume.pdf" download>Resume ↓</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" style="border-top:none;">
+    <div class="wrap">
+      <span class="eyebrow">CSE Undergraduate · Wireless Comms & Signal Processing</span>
+      <h1>Flerin Tom</h1>
+      <p class="role">Building at the boundary of RF signal processing and full-stack software — from beamforming simulations in MATLAB to responsive interfaces in React.</p>
+      <p class="lede">Currently an undergraduate researcher studying physical-layer security for UAV-satellite links, alongside frontend development experience and a Cisco Networking Academy training track in networking, Python, and applied AI.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="Flerin_Tom_Resume.pdf" download>Download résumé</a>
+        <a class="btn btn-secondary" href="#research">View research</a>
+      </div>
+      <svg class="trace" viewBox="0 0 620 64" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,32 C20,32 25,8 45,8 C65,8 70,56 90,56 C110,56 115,14 135,14 C155,14 158,44 178,44 C198,44 202,20 222,20 L260,20 C270,20 272,50 290,50 C308,50 310,10 330,10 C350,10 354,46 374,46 C394,46 398,18 418,18 C438,18 440,38 460,38 L500,38 C512,38 515,6 535,6 C555,6 558,58 578,58 C592,58 596,32 620,32" />
+      </svg>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num mono">01</span><h2>About</h2></div>
+      <div class="about">
+        <p>Highly motivated, quick-learning developer with practical experience from internships and structured professional training. Comfortable across modern frontend tooling and backend fundamentals, with a growing base in networking, Python, and applied AI — and a genuine interest in the physical layer underneath it all: RF, antennas, and the signal-processing math that makes wireless links secure and reliable.</p>
+        <div class="about-meta">
+          <div><div class="label">Based in</div>Vadakkancherry, Kerala</div>
+          <div><div class="label">Studying</div>B.Tech CSE · APJ Abdul Kalam Technical University · 2023–2027</div>
+          <div><div class="label">Focus</div>Wireless security, full-stack development</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num mono">02</span><h2>Research</h2></div>
+      <div class="research-grid">
+        <div class="research-body">
+          <div class="research-title">K-Factor-Based Artificial Noise Power Allocation for UAV Communications in Cognitive Satellite-Aerial Networks</div>
+          <span class="research-tag mono">JECC, KTU · 4-member team · Ongoing — manuscript in preparation (IEEE VTC / WCNC)</span>
+          <p>Part of a four-person team designing and simulating a hybrid analog-digital beamforming system for physical-layer security on a UAV-assisted cognitive satellite link. The core question: how should transmit power be split between data precoding and artificial-noise injection as the channel's Rician K-factor, hardware limits, and eavesdropper conditions shift?</p>
+          <ul class="research-list">
+            <li>Designed the link architecture — a 64-antenna transmitter array, separate antenna arrays for the legitimate receiver and eavesdropper, operating at 28 GHz mmWave.</li>
+            <li>Built a hybrid analog-digital beamformer using alternating minimization with manifold optimization.</li>
+            <li>Devised a score-based artificial-noise precoder that leaks zero power to the legitimate receiver while maximizing jamming power at the eavesdropper.</li>
+            <li>Found — numerically — that the optimal AN power fraction rises monotonically with the receiver's K-factor and falls with the eavesdropper's, a novel adaptive policy result.</li>
+            <li>Modelled the UAV-to-ground channel with combined line-of-sight and multipath components, elevation-dependent path loss, and realistic body-jitter perturbation.</li>
+            <li>Ran 500 Monte-Carlo simulations in MATLAB; identified an altitude sweet spot and an RF-chain count that balances secrecy rate against hardware power draw.</li>
+          </ul>
+        </div>
+        <div class="spec-sheet">
+          <div class="spec-title">Link specification</div>
+          <div class="spec-row"><span class="k">Transmit array</span><span class="v">64-elem UPA (8×8)</span></div>
+          <div class="spec-row"><span class="k">Receiver array</span><span class="v">16-elem ULA</span></div>
+          <div class="spec-row"><span class="k">Eavesdropper array</span><span class="v">8-elem ULA</span></div>
+          <div class="spec-row"><span class="k">Carrier</span><span class="v">28 GHz mmWave</span></div>
+          <div class="spec-row"><span class="k">RF chains</span><span class="v">4 (sweet spot: 8)</span></div>
+          <div class="spec-row"><span class="k">Data streams</span><span class="v">4</span></div>
+          <div class="spec-row"><span class="k">Interference cap</span><span class="v">−110 dBm</span></div>
+          <div class="spec-row"><span class="k">Secrecy peak altitude</span><span class="v">~100–150 m</span></div>
+          <div class="spec-row"><span class="k">Simulation runs</span><span class="v">500 Monte Carlo</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num mono">03</span><h2>Experience</h2></div>
+      <div class="entry">
+        <div class="entry-head">
+          <div class="entry-title">Front-End Development Intern</div>
+          <div class="entry-org mono">KGISL MicroCollege</div>
+        </div>
+        <ul>
+          <li>Worked extensively with HTML, CSS, JavaScript, and React.js.</li>
+          <li>Built responsive user interfaces and improved UI/UX using modern frontend practices.</li>
+          <li>Gained hands-on experience in component-based frontend development.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="training">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num mono">04</span><h2>Training</h2></div>
+      <p class="training-intro">Completed a structured, multi-track program through the Cisco Networking Academy, spanning networking, programming, and applied AI.</p>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-label">Networking & Security</div>
+          <p>Enterprise-level routing and switching, wireless network configuration, network security fundamentals, and introductory network automation.</p>
+        </div>
+        <div class="card">
+          <div class="card-label">Programming Foundations</div>
+          <p>Core-to-intermediate Python: data structures, control flow, functions, object-oriented programming, and exception handling.</p>
+        </div>
+        <div class="card">
+          <div class="card-label">Data Science & Applied AI</div>
+          <p>Data collection, cleaning, and analysis fundamentals; introductory ML and modern AI concepts; a hands-on project classifying customer review sentiment.</p>
+        </div>
+      </div>
+      <div class="training-source mono">via Jyothi Engineering College</div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num mono">05</span><h2>Skills</h2></div>
+      <div class="skills-cols">
+        <div>
+          <div class="chip-group">
+            <div class="chip-label">Languages</div>
+            <div class="chips"><span class="chip">Python</span><span class="chip">C</span></div>
+          </div>
+          <div class="chip-group">
+            <div class="chip-label">Web</div>
+            <div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">React.js (basics)</span></div>
+          </div>
+          <div class="chip-group">
+            <div class="chip-label">Data</div>
+            <div class="chips"><span class="chip">SQL</span></div>
+          </div>
+          <div class="chip-group">
+            <div class="chip-label">Tools</div>
+            <div class="chips"><span class="chip">MATLAB</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="chip-label">Strengths</div>
+          <ul class="strengths-list">
+            <li>Fast learner across hardware-near (signal processing) and software (QA, web) domains</li>
+            <li>Team-based research contributor — extending IEEE-literature algorithms without prior graduate coursework</li>
+            <li>Strong written and verbal communication, comfortable in collaborative teams</li>
+            <li>Good analytical and problem-solving instincts; adapts quickly to new tools</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head"><span class="section-num mono">06</span><h2>Education</h2></div>
+      <div class="edu-item">
+        <div class="edu-year">2023 – 2027</div>
+        <div class="edu-what"><strong>B.Tech, Computer Science Engineering</strong><span>APJ Abdul Kalam Technical University · currently pursuing</span></div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">Higher Secondary</div>
+        <div class="edu-what"><strong>Lourde Matha HSS</strong><span>Mangalam Dam</span></div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">10th</div>
+        <div class="edu-what"><strong>St Francis School</strong><span>Vadakkancherry</span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="contact-inner">
+        <div>
+          <h2>Let's talk</h2>
+          <p class="lede">Open to internships, collaborations, and conversations about wireless security, signal processing, or full-stack work.</p>
+          <a class="btn btn-primary" href="Flerin_Tom_Resume.pdf" download>Download résumé</a>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:flerintom5458@gmail.com">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>
+            flerintom5458@gmail.com
+          </a>
+          <a href="tel:+918921349395">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +91 89213 49395
+          </a>
+          <a href="https://github.com/flerintom" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.66.5 12.03c0 5.1 3.29 9.42 7.86 10.95.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.78 2.7 1.27 3.36.97.1-.75.4-1.27.73-1.56-2.56-.29-5.26-1.28-5.26-5.72 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.5 3.17-1.18 3.17-1.18.64 1.6.24 2.77.12 3.05.74.81 1.18 1.84 1.18 3.1 0 4.45-2.7 5.42-5.28 5.71.42.36.78 1.08.78 2.18 0 1.57-.02 2.84-.02 3.23 0 .3.2.66.79.55A10.53 10.53 0 0 0 23.5 12c0-6.35-5.15-11.5-11.5-11.5z"/></svg>
+            github.com/flerintom
+          </a>
+          <a href="https://www.linkedin.com/in/flerin-tom-787244292/" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            linkedin.com/in/flerin-tom
+          </a>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        <span>© 2026 Flerin Tom</span>
+        <span>Vadakkancherry, Kerala, India</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+</body>
+</html>
